@@ -1,0 +1,30 @@
+# Step 1 of the Unity license for the cloud build.
+# Run it by hand (Actions > "Unity activation file" > Run workflow). It makes a file ending in .alf.
+# Then: upload the .alf at https://license.unity3d.com/manual (login needed), download the .ulf,
+# and save the text of the .ulf as the secret UNITY_LICENSE. See README.md.
+
+name: Unity activation file
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  activation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Make the .alf file
+        run: |
+          mkdir out
+          docker run --rm -v "$PWD/out:/out" -w /out unityci/editor:ubuntu-6000.6.0f1-base-4 \
+            unity-editor -batchmode -nographics -quit -createManualActivationFile -logFile - || true
+          ls -la out
+          test -n "$(ls out/*.alf 2>/dev/null)"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unity-activation-file
+          path: out/*.alf
+          retention-days: 1
