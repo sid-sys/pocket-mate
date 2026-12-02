@@ -18,6 +18,10 @@ on:
       release_tag:
         description: "Release tag that holds iOSProject.tgz (for example ios-1.0-b6)"
         required: true
+      build_number:
+        description: "Build number to use (empty = keep the number from the Unity export)"
+        required: false
+        default: ""
       upload:
         description: "Send the build to App Store Connect (TestFlight)?"
         type: boolean
@@ -73,6 +77,12 @@ jobs:
           xcodebuild -resolvePackageDependencies -project Unity-iPhone.xcodeproj -scheme Unity-iPhone \
             > "$RUNNER_TEMP/resolve.log" 2>&1 || { tail -30 "$RUNNER_TEMP/resolve.log"; exit 1; }
           tail -3 "$RUNNER_TEMP/resolve.log"
+
+      - name: Set the build number
+        if: ${{ inputs.build_number != '' }}
+        run: |
+          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion ${{ inputs.build_number }}" iOS/Info.plist
+          /usr/libexec/PlistBuddy -c "Print :CFBundleVersion" iOS/Info.plist
 
       - name: Archive
         working-directory: iOS
