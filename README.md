@@ -3,7 +3,7 @@
 Small chess puzzles for phones. Find the checkmate. Made with Unity 6000.6.0f1 (URP 2D). By Tetra Developers.
 
 - Package / bundle ID: `com.tetradevelopers.pocketmate`
-- Privacy policy: https://sid-sys.github.io/pocket-mate/privacy.html (page is in `docs/`, served by GitHub Pages)
+- Privacy policy: https://sid-sys.github.io/pocket-mate/privacy.html (all Tetra Developers privacy pages live in the sid-sys.github.io repo, not here)
 - iOS build: Actions > **iOS build** > Run workflow (`.github/workflows/ios.yml`)
 
 ## What is NOT in this repo (and how to get it back)
