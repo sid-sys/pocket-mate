@@ -14,8 +14,8 @@ namespace PocketChess
         enum State { Playing, Won, Failed }
 
         const int HintCost = 100;
-        const int ReplayReward = 2;
-        const int MilestoneBonus = 50;
+        const int ReplayReward = 1;
+        const int MilestoneBonus = 20;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void Boot()
@@ -623,17 +623,18 @@ namespace PocketChess
         int flyReward;
 
         // Economy: coins come from finishing levels. Harder level = more coins.
-        //  first win : 10 + 5 per extra move of the mate + 2 per 10 levels (max +20)
-        //  every 10th level (first win): +50 bonus
-        //  replay of an already finished level: only 2 coins, so levels cannot be farmed
-        // A hint costs 100 coins (about 6-8 levels of play); coins < 100 -> hint is free for a rewarded ad.
+        //  first win : 4 + 3 per extra move of the mate + 1 per 25 levels (max +4)   -> 4 to 14 coins
+        //  every 10th level (first win): +20 bonus
+        //  replay of an already finished level: only 1 coin, so levels cannot be farmed
+        // Over the 200 levels this gives about 2300 coins (about 12 per level). A hint costs 100 coins
+        // (about 8 levels of play, about 4 if the player watches the double-coins ad); coins < 100 -> hint is free for a rewarded ad.
         int RewardFor(int lvl, LevelData d)
         {
             if (Levels.IsAdmin(lvl)) return 0;
             bool first = lvl >= MaxLevel();
             if (!first) return ReplayReward;
             int moves = d != null ? d.moves : 1;
-            int r = 10 + 5 * (moves - 1) + Mathf.Min(10, lvl / 10) * 2;
+            int r = 4 + 3 * (moves - 1) + Mathf.Min(4, lvl / 25);
             if (lvl % 10 == 0) r += MilestoneBonus;
             return r;
         }

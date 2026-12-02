@@ -81,9 +81,48 @@ namespace PocketChess
 #if !UNITY_EDITOR
             MobileAds.RaiseAdEventsOnUnityMainThread = true;
             MobileAdsEventExecutor.Initialize();
+#if UNITY_IOS
+            AskTrackingThenConsent(); // iPhone: first the "Allow tracking?" question, then the consent popup and ads
+#else
             AskConsent();
 #endif
+#endif
         }
+
+#if UNITY_IOS && !UNITY_EDITOR
+        [System.Runtime.InteropServices.DllImport("__Internal")] static extern int PM_TrackingStatus();
+        [System.Runtime.InteropServices.DllImport("__Internal")] static extern void PM_RequestTracking();
+
+        static void AskTrackingThenConsent()
+        {
+            var go = new GameObject("TrackingWaiter");
+            UnityEngine.Object.DontDestroyOnLoad(go);
+            go.AddComponent<TrackingWaiter>();
+        }
+
+        // Waits until the app is on screen, asks once, then goes on when the player has answered.
+        sealed class TrackingWaiter : MonoBehaviour
+        {
+            float wait = 1.5f;
+            bool asked;
+
+            void Update()
+            {
+                wait -= Time.unscaledDeltaTime;
+                if (wait > 0f) return;
+                if (!asked)
+                {
+                    asked = true;
+                    if (PM_TrackingStatus() == 0) PM_RequestTracking();
+                }
+                if (PM_TrackingStatus() != 0 || wait < -120f)
+                {
+                    AskConsent();
+                    Destroy(gameObject);
+                }
+            }
+        }
+#endif
 
         // Checks consent, shows the popup if one is needed, then starts the ads.
         static void AskConsent()
