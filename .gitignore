@@ -38,3 +38,6 @@ Tools/
 .vscode/
 ART_BRIEF.md
 Pocket*.png
+iOSProject/
+iOSProject_BackUpThisFolder_ButDontShipItWithYourGame/
+iOSProject.tgz
