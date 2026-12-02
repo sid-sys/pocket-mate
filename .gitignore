@@ -1,0 +1,40 @@
+# signing keys and passwords: never upload
+Keystore/
+Keystores/
+*.keystore
+*.jks
+AppleCert/
+*.p12
+*.p8
+*.mobileprovision
+*.cer
+*.pem
+.env*
+
+# Unity folders and builds
+Library/
+Temp/
+Logs/
+obj/
+UserSettings/
+Builds/
+build/
+*.csproj
+*.slnx
+*.sln
+*.aab
+*.apk
+*.ipa
+
+# Not needed for the cloud build (big, or paid packages). See README.md for how to get them back.
+Assets/Feel/
+Assets/Feel.meta
+Assets/Resources/AudioLab/
+Assets/Resources/AudioLab.meta
+art/
+Store/
+Tools/
+.utmp/
+.vscode/
+ART_BRIEF.md
+Pocket*.png
